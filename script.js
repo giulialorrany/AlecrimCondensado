@@ -4,6 +4,8 @@
 
 /* ---- DADOS ---- */
 
+// Os dados de "especiais" foram removidos da página principal.
+// Mantidos abaixo apenas para uso futuro ou modal, caso necessário.
 const especiais = [
   {
     id: 1,
@@ -243,6 +245,144 @@ function criarCardDepoimento(dep) {
   `;
 }
 
+/* ---- SCROLL HORIZONTAL — CARD SEM FOTO ---- */
+
+function criarScrollCard(produto) {
+  return `
+    <div class="scroll-card" data-id="${produto.id}">
+      <div class="scroll-card-img">
+        <img src="${produto.img}" alt="${produto.nome}" loading="lazy" />
+      </div>
+      ${produto.badge ? `<span class="scroll-card-badge">${produto.badge}</span>` : ""}
+      <p class="scroll-card-nome">${produto.nome}</p>
+      <p class="scroll-card-preco"><strong>${produto.preco}</strong></p>
+      <button
+        class="scroll-card-add"
+        data-id="${produto.id}"
+        data-nome="${produto.nome}"
+        data-preco="${produto.preco}"
+      >
+        <i class="fas fa-shopping-bag"></i> Adicionar
+      </button>
+    </div>
+  `;
+}
+
+// Usa os "especiais" para o scroll horizontal (pode ser trocado por qualquer lista)
+const produtosScroll = [...especiais, ...maisPedidos];
+
+function initScrollPedidos() {
+  const track = document.getElementById("scrollTrack");
+  if (!track) return;
+
+  // Triplicar os itens: [cópia A | original | cópia B]
+  // Assim há sempre conteúdo para os dois lados sem limite visível
+  const triplo = [...produtosScroll, ...produtosScroll, ...produtosScroll];
+  track.innerHTML = triplo.map(criarScrollCard).join("");
+
+  // Desabilitar scroll-behavior CSS para poder reposicionar sem animação
+  track.style.scrollBehavior = "auto";
+
+  // Largura de um "bloco" = total dos itens originais
+  // Calculada após render para pegar tamanhos reais
+  function getLarguraBlocoOriginal() {
+    const cards = track.querySelectorAll(".scroll-card");
+    const n = produtosScroll.length;
+    if (!cards.length) return 0;
+    // Pega posição left do primeiro card do bloco do meio (índice n)
+    return cards[n].offsetLeft - cards[0].offsetLeft;
+  }
+
+  // Posiciona no meio (bloco original) sem animação
+  function posicionarNoMeio() {
+    track.scrollLeft = getLarguraBlocoOriginal();
+  }
+
+  // Aguarda imagens carregarem para medir corretamente
+  requestAnimationFrame(() => {
+    posicionarNoMeio();
+  });
+
+  // Verifica e reposiciona ciclicamente (sem animação)
+  function verificarLoop() {
+    const bloco = getLarguraBlocoOriginal();
+    if (!bloco) return;
+    // Se chegou perto do fim (bloco C), volta pro bloco original silenciosamente
+    if (track.scrollLeft >= bloco * 2) {
+      track.scrollLeft -= bloco;
+    }
+    // Se chegou perto do início (antes do bloco A), avança pro bloco original
+    if (track.scrollLeft <= 0) {
+      track.scrollLeft += bloco;
+    }
+  }
+
+  track.addEventListener("scroll", verificarLoop, { passive: true });
+
+  const SCROLL_AMOUNT = 240;
+
+  // Botões: ativa scroll suave manualmente
+  document.getElementById("scrollPrev")?.addEventListener("click", () => {
+    smoothScroll(track, -SCROLL_AMOUNT);
+  });
+  document.getElementById("scrollNext")?.addEventListener("click", () => {
+    smoothScroll(track, SCROLL_AMOUNT);
+  });
+
+  // Scroll suave manual (sem CSS scroll-behavior, para não conflitar com o loop)
+  function smoothScroll(el, delta) {
+    const start = el.scrollLeft;
+    const end = start + delta;
+    const duration = 320;
+    const startTime = performance.now();
+    function step(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      el.scrollLeft = start + (end - start) * ease;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Clique no card (não no botão) abre modal
+  track.addEventListener("click", (e) => {
+    const btn = e.target.closest(".scroll-card-add");
+    if (btn) {
+      e.stopPropagation();
+      adicionarAoCarrinho(btn.dataset.nome);
+      return;
+    }
+    const card = e.target.closest(".scroll-card");
+    if (card) {
+      const id = parseInt(card.dataset.id);
+      const todos = [...especiais, ...maisPedidos, ...tradicionais];
+      const produto = todos.find((p) => p.id === id);
+      if (produto) abrirModal(produto);
+    }
+  });
+
+  // Suporte a arrasto com mouse (drag-to-scroll)
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  track.addEventListener("mousedown", (e) => {
+    isDown = true;
+    track.style.cursor = "grabbing";
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+  track.addEventListener("mouseleave", () => { isDown = false; track.style.cursor = ""; });
+  track.addEventListener("mouseup", () => { isDown = false; track.style.cursor = ""; });
+  track.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    track.scrollLeft = scrollLeft - walk;
+  });
+}
+
 /* ---- MODAL DE PRODUTO ---- */
 
 let modalOverlay = null;
@@ -357,12 +497,11 @@ function initSlider() {
     slides[currentSlide].classList.add("active");
     dots[currentSlide]?.classList.add("active");
 
-    // Reinicia animações do slide ativo
     const content = slides[currentSlide].querySelector(".slide-content");
     if (content) {
       content.querySelectorAll("[style*='animation']").forEach((el) => {
         el.style.animation = "none";
-        el.offsetHeight; // reflow
+        el.offsetHeight;
         el.style.animation = "";
       });
     }
@@ -396,7 +535,6 @@ function initSlider() {
     slider.addEventListener("mouseenter", stopAuto);
     slider.addEventListener("mouseleave", startAuto);
 
-    // Touch/swipe
     let touchStartX = 0;
     slider.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
     slider.addEventListener("touchend", (e) => {
@@ -435,7 +573,6 @@ function initMobileNav() {
   const hamburger = document.getElementById("hamburger");
   if (!hamburger) return;
 
-  // Cria nav mobile dinamicamente
   const mobileNav = document.createElement("nav");
   mobileNav.className = "mobile-nav";
   mobileNav.id = "mobileNav";
@@ -493,10 +630,9 @@ function initNewsletter() {
   });
 }
 
-/* ---- EVENTOS DE PRODUTO (delegação) ---- */
+/* ---- EVENTOS DE PRODUTO (delegação — grade com foto) ---- */
 
 function initProdutoEvents() {
-  // Quick Add
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".produto-quick-add");
     if (btn) {
@@ -505,7 +641,6 @@ function initProdutoEvents() {
       return;
     }
 
-    // Clique no card abre modal
     const card = e.target.closest(".produto-card");
     if (card) {
       const id = parseInt(card.dataset.id);
@@ -529,7 +664,7 @@ function initScrollReveal() {
   document.head.appendChild(style);
 
   const targets = document.querySelectorAll(
-    ".produto-card, .categoria-card, .depoimento-card, .diferencial-item, .section-header"
+    ".produto-card, .scroll-card, .categoria-card, .depoimento-card, .diferencial-item, .section-header"
   );
 
   const obs = new IntersectionObserver(
@@ -554,8 +689,10 @@ function initScrollReveal() {
 /* ---- INIT ---- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Renderiza conteúdo
-  renderizarGrade("especiaisGrid", especiais);
+  // Scroll horizontal sem foto (substitui "Especiais de Junho")
+  initScrollPedidos();
+
+  // Grades com foto
   renderizarGrade("maisPedidosGrid", maisPedidos);
   renderizarGrade("tradicionaisGrid", tradicionais);
 
@@ -573,4 +710,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initNewsletter();
   initProdutoEvents();
   initScrollReveal();
-}); 
+});

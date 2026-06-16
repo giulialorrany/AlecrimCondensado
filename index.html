@@ -12,7 +12,7 @@
 
   <!-- ANNOUNCEMENT BAR -->
   <div class="announcement-bar">
-    <p>Cadastre seu e-mail e receba <strong>15% off</strong> na <strong>Primeira Compra!</strong> &nbsp;|&nbsp; Todos os pedidos devem ser <strong>realizados com 48h de antecedência.(ou alguma outra promoção)</strong></p>
+    <p>Cadastre seu e-mail e receba <strong>15% off</strong> na <strong>Primeira Compra!</strong> &nbsp;|&nbsp; Todos os pedidos devem ser <strong>realizados com 48h de antecedência.</strong></p>
   </div>
 
   <!-- HEADER -->
@@ -140,23 +140,30 @@
     </div>
   </section>
 
-  <!-- ESPECIAIS DO MÊS -->
-  <section class="produtos-section" id="especiais">
+  <!-- =============================================
+       SCROLL HORIZONTAL — MAIS PEDIDOS (sem foto)
+  ============================================= -->
+  <section class="scroll-pedidos-section" id="scroll-pedidos">
     <div class="container">
       <div class="section-header">
-        <p class="section-eyebrow">Confira nosso cardápio especial deste mês</p>
-        <h2>Especiais de Junho!</h2>
+        <p class="section-eyebrow">Escolhas da semana</p>
+        <h2>Mais Pedidos</h2>
       </div>
-      <div class="produtos-grid" id="especiaisGrid">
+    </div>
+    <div class="scroll-pedidos-wrapper">
+      <button class="scroll-btn scroll-btn-prev" id="scrollPrev" aria-label="Anterior">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="scroll-pedidos-track" id="scrollTrack">
         <!-- JS renderiza -->
       </div>
-      <div class="section-cta">
-        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
-      </div>
+      <button class="scroll-btn scroll-btn-next" id="scrollNext" aria-label="Próximo">
+        <i class="fas fa-chevron-right"></i>
+      </button>
     </div>
   </section>
 
-  <!-- MAIS PEDIDOS -->
+  <!-- MAIS PEDIDOS (com foto, fundo verde claro) -->
   <section class="produtos-section verde-musgo-claro" id="mais-pedidos">
     <div class="container">
       <div class="section-header">

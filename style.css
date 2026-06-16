@@ -1,11 +1,10 @@
-    /* =============================================
+/* =============================================
    ALINE ALECRIM CONDENSADO — STYLE.CSS
    Paleta: Verde musgo, Verde escuro, Creme, Off-white
 ============================================= */
 
 /* ---- TOKENS ---- */
 :root {
-    
   --verde-musgo-claro:    #3d68343a;
   --verde-escuro:    #516448;
   --verde-musgo:    #56653b;
@@ -295,10 +294,162 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .section-desc { margin-top: 10px; font-size: .95rem; color: var(--texto-claro); }
 .section-cta { text-align: center; margin-top: 48px; }
 
+/* ---- SCROLL HORIZONTAL — MAIS PEDIDOS (sem foto) ---- */
+.scroll-pedidos-section {
+  padding: 72px 0 64px;
+  background: var(--branco);
+}
+
+.scroll-pedidos-section .section-header {
+  margin-bottom: 36px;
+}
+
+/* Wrapper relativo para posicionar os botões */
+.scroll-pedidos-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Track com scroll horizontal */
+.scroll-pedidos-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 12px 48px 20px;
+  /* esconde scrollbar mas mantém função */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  flex: 1;
+  /* fade nas bordas */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+.scroll-pedidos-track::-webkit-scrollbar { display: none; }
+
+/* Card sem foto */
+.scroll-card {
+  flex: 0 0 210px;
+  background: var(--off-white);
+  border: 1.5px solid var(--creme-escuro);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  user-select: none;
+}
+.scroll-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--verde-claro);
+  background: var(--branco);
+}
+
+.scroll-card-badge {
+  display: inline-block;
+  background: var(--verde-escuro);
+  color: var(--creme);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+}
+
+.scroll-card-nome {
+  font-family: var(--font-display);
+  font-size: .97rem;
+  font-weight: 600;
+  color: var(--texto-escuro);
+  line-height: 1.35;
+}
+
+.scroll-card-preco {
+  font-size: .85rem;
+  color: var(--texto-claro);
+  margin-top: auto;
+}
+.scroll-card-preco strong {
+  font-size: 1.05rem;
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+
+.scroll-card-add {
+  margin-top: 8px;
+  width: 100%;
+  padding: 9px 0;
+  background: transparent;
+  border: 1.5px solid var(--verde-escuro);
+  color: var(--verde-escuro);
+  border-radius: var(--radius-pill);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.scroll-card-add:hover {
+  background: var(--verde-escuro);
+  color: var(--creme);
+}
+
+/* Botões prev/next do scroll */
+.scroll-btn {
+  position: absolute;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--verde-escuro);
+  border: 1.5px solid var(--creme-escuro);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.scroll-btn:hover {
+  background: var(--verde-escuro);
+  color: var(--creme);
+  border-color: var(--verde-escuro);
+  box-shadow: var(--shadow-md);
+}
+.scroll-btn-prev { left: 8px; }
+.scroll-btn-next { right: 8px; }
+
 /* ---- PRODUTOS SECTION ---- */
 .produtos-section { padding: 80px 0; }
 .verde-musgo-claro { background: var(--verde-musgo-claro); }
- /* ESTOU AQUI  */
+
 .produtos-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
 }
@@ -578,6 +729,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .newsletter-inner { grid-template-columns: 1fr; gap: 28px; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* Scroll horizontal: cards menores em mobile */
+  .scroll-card { flex: 0 0 170px; padding: 18px 16px; }
+  .scroll-pedidos-track { padding: 12px 36px 20px; gap: 14px; }
 }
 
 @media (max-width: 480px) {
@@ -590,6 +745,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .newsletter-form { flex-direction: column; }
   .newsletter-form input { min-width: unset; }
   .announcement-bar { font-size: .75rem; }
+  .scroll-card { flex: 0 0 155px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
