@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aline Alecrim Condensado</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <p>Cadastre seu e-mail e receba <strong>15% off</strong> na <strong>Primeira Compra!</strong> &nbsp;|&nbsp; Todos os pedidos devem ser <strong>realizados com 48h de antecedência.(ou alguma outra promoção)</strong></p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="#">
+          <div class="logo-mark">
+            <span class="logo-ac">AC</span>
+            <span class="logo-text">Aline Alecrim<br><em>Condensado</em></span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-main" id="navMain">
+        <ul>
+          <li><a href="#">Nossos Produtos</a>
+            <ul class="dropdown">
+              <li><a href="#">Bolos</a></li>
+              <li><a href="#">Bolos de Pote</a></li>
+              <li><a href="#">Cupcakes</a></li>
+              <li><a href="#">Tortas</a></li>
+              <li><a href="#">Bem Casados</a></li>
+              <li><a href="#">Docinhos</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Nossa História</a></li>
+          <li><a href="#">Nosso Café</a></li>
+          <li><a href="#">Onde Entregamos</a></li>
+          <li><a href="#">Pontos de Venda</a></li>
+          <li><a href="#">Para Sua Empresa</a></li>
+          <li><a href="#">Cardápio</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="header-icon" title="Buscar"><i class="fas fa-search"></i></a>
+        <a href="#" class="header-icon" title="Minha conta"><i class="fas fa-user"></i></a>
+        <a href="#" class="header-icon cart-icon" title="Carrinho">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / BANNER SLIDER -->
+  <section class="hero-slider" id="heroSlider">
+    <div class="slide active">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Feito com amor e tradição</p>
+        <h1>Os Melhores<br><em>Momentos</em></h1>
+        <p class="slide-sub">Cada bolo conta uma história de carinho e dedicação</p>
+        <a href="#produtos" class="btn btn-primary">Ver Cardápio</a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Especiais do mês</p>
+        <h1>Sabores que<br><em>Encantam</em></h1>
+        <p class="slide-sub">Descubra nossas delícias artesanais exclusivas</p>
+        <a href="#especiais" class="btn btn-primary">Ver Especiais</a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Entrega segura em 48h</p>
+        <h1>Do forno<br><em>à sua mesa</em></h1>
+        <p class="slide-sub">Pedidos com antecedência para garantir a frescura</p>
+        <a href="https://wa.me/5561999999999" class="btn btn-primary">Pedir pelo WhatsApp</a>
+      </div>
+    </div>
+
+    <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais">
+    <div class="container">
+      <div class="diferenciais-grid">
+        <div class="diferencial-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <h4>Onde Entregamos</h4>
+            <p><a href="#">Clique e conheça todos os pontos.</a></p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <i class="fas fa-box-open"></i>
+          <div>
+            <h4>Entrega Segura</h4>
+            <p>Receba seus pedidos de modo impecável!</p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>Entregas em 48 Horas</h4>
+            <p><a href="#">Para realizar pedidos antecipados, clique aqui.</a></p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <h4>Atendimento via WhatsApp</h4>
+            <p><a href="https://wa.me/5561999999999">Fale conosco agora mesmo.</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIAIS DO MÊS -->
+  <section class="produtos-section" id="especiais">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Confira nosso cardápio especial deste mês</p>
+        <h2>Especiais de Junho!</h2>
+      </div>
+      <div class="produtos-grid" id="especiaisGrid">
+        <!-- JS renderiza -->
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIS PEDIDOS -->
+  <section class="produtos-section verde-musgo-claro" id="mais-pedidos">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Conheça as delícias da Aline</p>
+        <h2>Os mais pedidos!</h2>
+      </div>
+      <div class="produtos-grid" id="maisPedidosGrid">
+        <!-- JS renderiza -->
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADICIONAIS -->
+  <section class="produtos-section" id="tradicionais">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Clássico. Não tem erro!</p>
+        <h2>Tradicionais da Aline!</h2>
+      </div>
+      <div class="produtos-grid" id="tradicionaisGrid">
+        <!-- JS renderiza -->
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="categorias-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Descubra</p>
+        <h2>Nossos Produtos</h2>
+      </div>
+      <div class="categorias-grid" id="categoriasGrid">
+        <!-- JS renderiza -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Depoimentos</p>
+        <h2>Deixe os clientes falarem por nós</h2>
+        <p class="section-desc">Avaliações reais de quem já provou e se apaixonou.</p>
+      </div>
+      <div class="depoimentos-slider" id="depoimentosSlider">
+        <!-- JS renderiza -->
+      </div>
+      <div class="depoimentos-dots" id="depoimentosDots"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h3>Receba <em>15% off</em> na sua primeira compra!</h3>
+          <p>Cadastre seu e-mail e fique por dentro de todas as novidades e promoções.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Seu melhor e-mail" required />
+          <button type="submit" class="btn btn-primary">Quero meu desconto</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-mark light">
+            <span class="logo-ac">AC</span>
+            <span class="logo-text">Aline Alecrim<br><em>Condensado</em></span>
+          </div>
+          <p>Feito com amor, tradição e ingredientes selecionados para tornar cada momento especial.</p>
+          <div class="social-links">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Produtos</h5>
+          <ul>
+            <li><a href="#">Bolos</a></li>
+            <li><a href="#">Bolos de Pote</a></li>
+            <li><a href="#">Cupcakes</a></li>
+            <li><a href="#">Tortas</a></li>
+            <li><a href="#">Bem Casados</a></li>
+            <li><a href="#">Docinhos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="#">Nossa História</a></li>
+            <li><a href="#">Nosso Café</a></li>
+            <li><a href="#">Para Sua Empresa</a></li>
+            <li><a href="#">Pontos de Venda</a></li>
+            <li><a href="#">Tabelas Nutricionais</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Atendimento</h5>
+          <ul>
+            <li><a href="#">Onde Entregamos</a></li>
+            <li><a href="#">Política de Entrega</a></li>
+            <li><a href="#">Trocas e Devoluções</a></li>
+            <li><a href="https://wa.me/5561999999999"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+          </ul>
+          <div class="footer-payment">
+            <p>Pagamentos aceitos:</p>
+            <div class="payment-icons">
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+              <i class="fab fa-pix"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Aline Alecrim Condensado. Todos os direitos reservados.</p>
+        <p><a href="#">Privacidade</a> · <a href="#">Termos de uso</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/5561999999999" class="whatsapp-float" target="_blank" title="Fale conosco">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- VOLTA AO TOPO -->
+  <button class="back-to-top" id="backToTop" title="Voltar ao topo">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

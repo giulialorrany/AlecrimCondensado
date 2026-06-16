@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aline Alecrim Condensado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<style>
+        /* =============================================
+   ALINE ALECRIM CONDENSADO — STYLE.CSS
+   Paleta: Verde musgo, Verde escuro, Creme, Off-white
+============================================= */
+
+/* ---- TOKENS ---- */
+:root {
+  --verde-escuro:    #516448;
+  --verde-musgo:    #56653b;
+  --verde-medio:    #8b8c6c;
+  --verde-claro:    #c8c1a4;
+  --creme:          #f5f0e8;
+  --creme-escuro:   #ebe3d0;
+  --off-white:      #faf8f4;
+  --branco:         #ffffff;
+  --texto-escuro:   #1e2d1e;
+  --texto-medio:    #4a5e4a;
+  --texto-claro:    #7a917a;
+  --dourado:        #c9a96e;
+  --dourado-claro:  #e8d4a8;
+
+  --font-display:   'Playfair Display', Georgia, serif;
+  --font-script:    'Dancing Script', cursive;
+  --font-body:      'Lato', system-ui, sans-serif;
+
+  --radius-sm:      4px;
+  --radius-md:      8px;
+  --radius-lg:      16px;
+  --radius-pill:    50px;
+
+  --shadow-sm:      0 2px 8px rgba(45,74,45,.10);
+  --shadow-md:      0 6px 24px rgba(45,74,45,.14);
+  --shadow-lg:      0 12px 48px rgba(45,74,45,.18);
+
+  --transition:     .3s cubic-bezier(.4,0,.2,1);
+  --header-h:       80px;
+}
+
+/* ---- RESET ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); color: var(--texto-escuro); background: var(--off-white); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; transition: color var(--transition); }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ---- UTILITIES ---- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 32px; border-radius: var(--radius-pill);
+  font-family: var(--font-body); font-size: .9rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  transition: all var(--transition); cursor: pointer; border: 2px solid transparent;
+}
+.btn-primary {
+  background: var(--verde-escuro); color: var(--creme);
+  border-color: var(--verde-escuro);
+}
+.btn-primary:hover { background: var(--verde-medio); border-color: var(--verde-medio); transform: translateY(-2px); box-shadow: var(--shadow-md); color: var(--branco); }
+.btn-outline {
+  background: transparent; color: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+}
+.btn-outline:hover { background: var(--verde-escuro); color: var(--creme); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--branco);
+  border-color: rgba(255,255,255,.7);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.15); color: var(--branco); }
+
+/* ---- ANNOUNCEMENT BAR ---- */
+.announcement-bar {
+  background: var(--verde-escuro); color: var(--creme-escuro);
+  text-align: center; padding: 9px 16px;
+  font-size: .82rem; letter-spacing: .03em; font-family: var(--font-body);
+  position: relative; z-index: 200;
+}
+.announcement-bar strong { color: var(--dourado-claro); }
+
+/* ---- HEADER ---- */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--off-white); border-bottom: 1px solid var(--creme-escuro);
+  box-shadow: var(--shadow-sm);
+  height: var(--header-h); transition: box-shadow var(--transition);
+}
+.header.scrolled { box-shadow: var(--shadow-md); }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+}
+
+/* Logo */
+.logo-mark {
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-ac {
+  font-family: var(--font-display); font-size: 1.9rem; font-weight: 700;
+  color: var(--verde-escuro); line-height: 1;
+  border: 2px solid var(--verde-escuro); width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; flex-shrink: 0; letter-spacing: -.02em;
+}
+.logo-text {
+  font-family: var(--font-display); font-size: .85rem; font-weight: 400;
+  color: var(--texto-medio); line-height: 1.3; letter-spacing: .02em;
+}
+.logo-text em { font-family: var(--font-script); font-size: 1.05rem; color: var(--verde-escuro); font-style: italic; }
+.logo-mark.light .logo-ac { color: var(--creme); border-color: var(--creme); }
+.logo-mark.light .logo-text { color: rgba(245,240,232,.7); }
+.logo-mark.light .logo-text em { color: var(--dourado-claro); }
+
+/* Nav */
+.nav-main ul { display: flex; gap: 4px; align-items: center; }
+.nav-main > ul > li { position: relative; }
+.nav-main > ul > li > a {
+  display: block; padding: 10px 14px; font-size: .82rem;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--texto-medio); border-radius: var(--radius-sm);
+  transition: all var(--transition); white-space: nowrap;
+}
+.nav-main > ul > li > a:hover,
+.nav-main > ul > li > a.active { color: var(--verde-escuro); background: var(--creme); }
+
+/* Dropdown */
+.dropdown {
+  position: absolute; top: calc(100% + 8px); left: 0;
+  background: var(--branco); border: 1px solid var(--creme-escuro);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+  min-width: 180px; padding: 8px 0; opacity: 0; pointer-events: none;
+  transform: translateY(8px); transition: all var(--transition);
+}
+.nav-main > ul > li:hover .dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+.dropdown li a {
+  display: block; padding: 10px 18px; font-size: .83rem;
+  color: var(--texto-medio); font-weight: 400;
+  transition: all var(--transition);
+}
+.dropdown li a:hover { color: var(--verde-escuro); background: var(--creme); padding-left: 24px; }
+
+/* Header actions */
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-icon {
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: var(--texto-medio); font-size: 1rem;
+  transition: all var(--transition); position: relative;
+}
+.header-icon:hover { color: var(--verde-escuro); background: var(--creme); }
+.cart-count {
+  position: absolute; top: 4px; right: 4px;
+  background: var(--verde-escuro); color: var(--creme);
+  font-size: .6rem; font-weight: 700; width: 16px; height: 16px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  padding: 8px; width: 40px; height: 40px;
+  align-items: center; justify-content: center;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--texto-escuro); border-radius: 2px;
+  transition: all var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---- HERO SLIDER ---- */
+.hero-slider {
+  position: relative; overflow: hidden;
+  height: calc(100vh - var(--header-h) - 40px);
+  min-height: 480px; max-height: 780px;
+}
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity .8s ease; pointer-events: none;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+.slide-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transform: scale(1.04); transition: transform 8s ease;
+}
+.slide.active .slide-bg { transform: scale(1); }
+.slide-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(30,45,30,.72) 0%,
+    rgba(45,74,45,.50) 50%,
+    rgba(30,45,30,.30) 100%
+  );
+}
+.slide-content {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 8% 60px;
+  max-width: 680px;
+}
+.slide-eyebrow {
+  font-family: var(--font-script); font-size: 1.4rem;
+  color: var(--dourado-claro); margin-bottom: 12px;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .7s .3s forwards;
+}
+.slide-content h1 {
+  font-family: var(--font-display); font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 700; color: var(--branco); line-height: 1.1;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .7s .5s forwards;
+}
+.slide-content h1 em {
+  font-style: italic; color: var(--dourado-claro);
+  display: block;
+}
+.slide-sub {
+  font-size: 1.1rem; color: rgba(245,240,232,.85);
+  margin: 16px 0 32px; max-width: 440px; line-height: 1.6;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .7s .7s forwards;
+}
+.slide-content .btn {
+  align-self: flex-start;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .7s .9s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slider controls */
+.slider-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 10; width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(245,240,232,.15); color: var(--branco);
+  border: 1.5px solid rgba(245,240,232,.4); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition); backdrop-filter: blur(4px);
+}
+.slider-btn:hover { background: rgba(245,240,232,.28); border-color: var(--creme); }
+.slider-btn.prev { left: 24px; }
+.slider-btn.next { right: 24px; }
+.slider-dots {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 10;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(245,240,232,.45); cursor: pointer;
+  transition: all var(--transition);
+}
+.dot.active { background: var(--dourado-claro); width: 24px; border-radius: 4px; }
+
+/* ---- DIFERENCIAIS ---- */
+.diferenciais {
+  background: var(--verde-escuro); padding: 32px 0;
+}
+.diferenciais-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+}
+.diferencial-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 20px 24px; border-right: 1px solid rgba(245,240,232,.12);
+}
+.diferencial-item:last-child { border-right: none; }
+.diferencial-item i {
+  font-size: 1.6rem; color: var(--dourado-claro); flex-shrink: 0; margin-top: 2px;
+}
+.diferencial-item h4 {
+  font-family: var(--font-display); font-size: .92rem; font-weight: 600;
+  color: var(--creme); margin-bottom: 4px;
+}
+.diferencial-item p { font-size: .8rem; color: rgba(245,240,232,.6); line-height: 1.4; }
+.diferencial-item a { color: var(--dourado-claro); }
+.diferencial-item a:hover { color: var(--dourado); text-decoration: underline; }
+
+/* ---- SECTION HEADERS ---- */
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-eyebrow {
+  font-family: var(--font-script); font-size: 1.25rem;
+  color: var(--verde-medio); display: block; margin-bottom: 8px;
+}
+.section-header h2 {
+  font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700; color: var(--verde-escuro);
+}
+.section-desc { margin-top: 10px; font-size: .95rem; color: var(--texto-claro); }
+.section-cta { text-align: center; margin-top: 48px; }
+
+/* ---- PRODUTOS SECTION ---- */
+.produtos-section { padding: 80px 0; }
+.bg-creme { background: var(--creme); }
+
+.produtos-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+
+.produto-card {
+  background: var(--branco); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: all var(--transition); cursor: pointer;
+  border: 1px solid var(--creme-escuro);
+}
+.produto-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.produto-img {
+  position: relative; overflow: hidden; aspect-ratio: 1/1;
+}
+.produto-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease;
+}
+.produto-card:hover .produto-img img { transform: scale(1.07); }
+.produto-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--verde-escuro); color: var(--creme);
+  font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-pill);
+}
+.produto-quick-add {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  background: var(--verde-escuro); color: var(--creme);
+  font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 10px; border-radius: var(--radius-pill); text-align: center;
+  opacity: 0; transform: translateY(8px); transition: all var(--transition);
+  border: none; cursor: pointer;
+}
+.produto-card:hover .produto-quick-add { opacity: 1; transform: translateY(0); }
+.produto-quick-add:hover { background: var(--verde-medio); }
+.produto-info { padding: 16px; }
+.produto-info h3 {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+  color: var(--texto-escuro); margin-bottom: 6px; line-height: 1.3;
+}
+.produto-preco {
+  font-size: .88rem; color: var(--texto-claro);
+}
+.produto-preco strong { color: var(--verde-escuro); font-size: 1.05rem; }
+
+/* ---- CATEGORIAS ---- */
+.categorias-section { padding: 80px 0; background: var(--verde-escuro); }
+.categorias-section .section-eyebrow { color: var(--dourado-claro); }
+.categorias-section .section-header h2 { color: var(--creme); }
+
+.categorias-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.categoria-card {
+  background: rgba(245,240,232,.08); border: 1px solid rgba(245,240,232,.15);
+  border-radius: var(--radius-lg); overflow: hidden; cursor: pointer;
+  transition: all var(--transition); text-decoration: none;
+}
+.categoria-card:hover { background: rgba(245,240,232,.15); transform: translateY(-4px); border-color: var(--dourado); }
+.categoria-img {
+  aspect-ratio: 4/3; overflow: hidden;
+}
+.categoria-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.categoria-card:hover .categoria-img img { transform: scale(1.06); }
+.categoria-info { padding: 16px; text-align: center; }
+.categoria-info h4 {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+  color: var(--creme); margin-bottom: 4px;
+}
+.categoria-info span { font-size: .8rem; color: rgba(245,240,232,.5); }
+
+/* ---- DEPOIMENTOS ---- */
+.depoimentos-section { padding: 80px 0; background: var(--creme); }
+.depoimentos-slider {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.depoimento-card {
+  background: var(--branco); border-radius: var(--radius-lg);
+  padding: 32px 28px; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--creme-escuro); position: relative;
+}
+.depoimento-card::before {
+  content: '"'; font-family: var(--font-display); font-size: 5rem;
+  color: var(--creme-escuro); position: absolute; top: 8px; left: 22px;
+  line-height: 1; pointer-events: none;
+}
+.depoimento-stars { color: var(--dourado); font-size: .85rem; margin-bottom: 16px; }
+.depoimento-texto {
+  font-size: .92rem; line-height: 1.7; color: var(--texto-medio);
+  margin-bottom: 24px; font-style: italic;
+}
+.depoimento-autor { display: flex; align-items: center; gap: 12px; }
+.depoimento-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--verde-claro); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  color: var(--branco); flex-shrink: 0;
+}
+.depoimento-nome { font-weight: 700; font-size: .88rem; color: var(--texto-escuro); }
+.depoimento-fonte { font-size: .75rem; color: var(--texto-claro); }
+
+/* ---- NEWSLETTER ---- */
+.newsletter-section {
+  padding: 80px 0; background: var(--verde-escuro);
+}
+.newsletter-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.newsletter-text h3 {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+  color: var(--creme); line-height: 1.2; margin-bottom: 12px;
+}
+.newsletter-text h3 em { color: var(--dourado-claro); font-style: italic; }
+.newsletter-text p { color: rgba(245,240,232,.75); font-size: .95rem; line-height: 1.6; }
+.newsletter-form {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.newsletter-form input {
+  flex: 1; min-width: 220px; padding: 13px 20px;
+  border: 1.5px solid rgba(245,240,232,.3); border-radius: var(--radius-pill);
+  background: rgba(255,255,255,.08); color: var(--creme);
+  font-size: .9rem; font-family: var(--font-body);
+  outline: none; transition: border-color var(--transition);
+}
+.newsletter-form input::placeholder { color: rgba(245,240,232,.45); }
+.newsletter-form input:focus { border-color: var(--dourado-claro); }
+.newsletter-form .btn-primary {
+  background: var(--dourado); border-color: var(--dourado); color: var(--verde-escuro);
+  white-space: nowrap;
+}
+.newsletter-form .btn-primary:hover { background: var(--dourado-claro); border-color: var(--dourado-claro); }
+
+/* ---- FOOTER ---- */
+.footer { background: var(--verde-musgo); padding: 72px 0 0; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(245,240,232,.10);
+}
+.footer-brand p {
+  color: rgba(245,240,232,.55); font-size: .88rem; line-height: 1.7;
+  margin: 16px 0 20px; max-width: 260px;
+}
+.social-links { display: flex; gap: 10px; }
+.social-links a {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(245,240,232,.20); color: rgba(245,240,232,.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; transition: all var(--transition);
+}
+.social-links a:hover { border-color: var(--dourado-claro); color: var(--dourado-claro); background: rgba(201,169,110,.10); }
+.footer-col h5 {
+  font-family: var(--font-display); font-size: .9rem; font-weight: 600;
+  color: var(--creme); margin-bottom: 16px; letter-spacing: .04em;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer-col li a {
+  font-size: .85rem; color: rgba(245,240,232,.55);
+  transition: color var(--transition);
+}
+.footer-col li a:hover { color: var(--dourado-claro); }
+.footer-col li a i { margin-right: 6px; }
+.footer-payment { margin-top: 24px; }
+.footer-payment p { font-size: .78rem; color: rgba(245,240,232,.4); margin-bottom: 10px; }
+.payment-icons { display: flex; gap: 12px; font-size: 1.6rem; color: rgba(245,240,232,.45); }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 0; font-size: .78rem; color: rgba(245,240,232,.35);
+}
+.footer-bottom a { color: rgba(245,240,232,.5); }
+.footer-bottom a:hover { color: var(--dourado-claro); }
+
+/* ---- WHATSAPP FLOAT ---- */
+.whatsapp-float {
+  position: fixed; bottom: 28px; left: 28px; z-index: 500;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; color: var(--branco);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; box-shadow: 0 4px 16px rgba(37,211,102,.4);
+  transition: all var(--transition);
+}
+.whatsapp-float:hover { transform: scale(1.1); background: #1ebe5d; box-shadow: 0 6px 24px rgba(37,211,102,.5); color: var(--branco); }
+
+/* ---- BACK TO TOP ---- */
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 500;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--verde-escuro); color: var(--creme);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; box-shadow: var(--shadow-md);
+  opacity: 0; pointer-events: none; transform: translateY(10px);
+  transition: all var(--transition);
+}
+.back-to-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+.back-to-top:hover { background: var(--verde-medio); }
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(30,45,30,.65); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none;
+  transition: opacity var(--transition);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--branco); border-radius: var(--radius-lg);
+  padding: 40px; max-width: 520px; width: 100%;
+  box-shadow: var(--shadow-lg); position: relative;
+  transform: translateY(20px); transition: transform var(--transition);
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  font-size: 1.2rem; color: var(--texto-claro);
+  background: none; border: none; cursor: pointer;
+  transition: color var(--transition); padding: 8px;
+}
+.modal-close:hover { color: var(--texto-escuro); }
+.modal h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px; color: var(--verde-escuro); }
+.modal .preco { font-size: 1.4rem; font-weight: 700; color: var(--verde-escuro); margin-bottom: 16px; }
+.modal p { color: var(--texto-medio); font-size: .92rem; line-height: 1.7; margin-bottom: 24px; }
+.modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---- TOAST ---- */
+.toast {
+  position: fixed; bottom: 90px; right: 28px; z-index: 2000;
+  background: var(--verde-escuro); color: var(--creme);
+  padding: 14px 22px; border-radius: var(--radius-pill);
+  font-size: .88rem; font-weight: 600; box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 10px;
+  transform: translateX(120%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.toast.show { transform: translateX(0); }
+.toast i { color: var(--verde-claro); font-size: 1rem; }
+
+/* ---- MOBILE NAV OVERLAY ---- */
+.mobile-nav {
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--off-white); padding: var(--header-h) 0 32px;
+  display: flex; flex-direction: column; gap: 0;
+  transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav a {
+  display: block; padding: 16px 28px;
+  font-size: 1rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--texto-medio); border-bottom: 1px solid var(--creme-escuro);
+  text-transform: uppercase;
+}
+.mobile-nav a:hover { color: var(--verde-escuro); background: var(--creme); }
+.mobile-nav .mobile-cta {
+  margin: 24px 28px 0;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .produtos-grid { grid-template-columns: repeat(3, 1fr); }
+  .categorias-grid { grid-template-columns: repeat(4, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 768px) {
+  :root { --header-h: 68px; }
+  .nav-main, .header-icon:not(.cart-icon) { display: none; }
+  .hamburger { display: flex; }
+
+  .diferenciais-grid { grid-template-columns: 1fr 1fr; }
+  .diferencial-item { border-right: none; border-bottom: 1px solid rgba(245,240,232,.12); }
+  .diferencial-item:nth-child(odd) { border-right: 1px solid rgba(245,240,232,.12); }
+  .diferencial-item:last-child, .diferencial-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+
+  .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .categorias-grid { grid-template-columns: repeat(2, 1fr); }
+  .depoimentos-slider { grid-template-columns: 1fr; }
+  .newsletter-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero-slider { height: calc(100svh - var(--header-h) - 40px); }
+  .slide-content { padding: 0 24px 48px; }
+  .produtos-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .categorias-grid { grid-template-columns: 1fr 1fr; }
+  .diferenciais-grid { grid-template-columns: 1fr; }
+  .diferencial-item { border-right: none !important; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input { min-width: unset; }
+  .announcement-bar { font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+</style>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <p>Cadastre seu e-mail e receba <strong>15% off</strong> na <strong>Primeira Compra!</strong> &nbsp;|&nbsp; Todos os pedidos devem ser <strong>realizados com 48h de antecedência.(ou alguma outra promoção)</strong></p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="#">
+          <div class="logo-mark">
+            <span class="logo-ac">AC</span>
+            <span class="logo-text">Aline Alecrim<br><em>Condensado</em></span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-main" id="navMain">
+        <ul>
+          <li><a href="#">Nossos Produtos</a>
+            <ul class="dropdown">
+              <li><a href="#">Bolos</a></li>
+              <li><a href="#">Bolos de Pote</a></li>
+              <li><a href="#">Cupcakes</a></li>
+              <li><a href="#">Tortas</a></li>
+              <li><a href="#">Bem Casados</a></li>
+              <li><a href="#">Docinhos</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Nossa História</a></li>
+          <li><a href="#">Nosso Café</a></li>
+          <li><a href="#">Onde Entregamos</a></li>
+          <li><a href="#">Pontos de Venda</a></li>
+          <li><a href="#">Para Sua Empresa</a></li>
+          <li><a href="#">Cardápio</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="header-icon" title="Buscar"><i class="fas fa-search"></i></a>
+        <a href="#" class="header-icon" title="Minha conta"><i class="fas fa-user"></i></a>
+        <a href="#" class="header-icon cart-icon" title="Carrinho">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / BANNER SLIDER -->
+  <section class="hero-slider" id="heroSlider">
+    <div class="slide active">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Feito com amor e tradição</p>
+        <h1>Os Melhores<br><em>Momentos</em></h1>
+        <p class="slide-sub">Cada bolo conta uma história de carinho e dedicação</p>
+        <a href="#produtos" class="btn btn-primary">Ver Cardápio</a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Especiais do mês</p>
+        <h1>Sabores que<br><em>Encantam</em></h1>
+        <p class="slide-sub">Descubra nossas delícias artesanais exclusivas</p>
+        <a href="#especiais" class="btn btn-primary">Ver Especiais</a>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <p class="slide-eyebrow">Entrega segura em 48h</p>
+        <h1>Do forno<br><em>à sua mesa</em></h1>
+        <p class="slide-sub">Pedidos com antecedência para garantir a frescura</p>
+        <a href="https://wa.me/5561999999999" class="btn btn-primary">Pedir pelo WhatsApp</a>
+      </div>
+    </div>
+
+    <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais">
+    <div class="container">
+      <div class="diferenciais-grid">
+        <div class="diferencial-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <h4>Onde Entregamos</h4>
+            <p><a href="#">Clique e conheça todos os pontos.</a></p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <i class="fas fa-box-open"></i>
+          <div>
+            <h4>Entrega Segura</h4>
+            <p>Receba seus pedidos de modo impecável!</p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>Entregas em 48 Horas</h4>
+            <p><a href="#">Para realizar pedidos antecipados, clique aqui.</a></p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <h4>Atendimento via WhatsApp</h4>
+            <p><a href="https://wa.me/5561999999999">Fale conosco agora mesmo.</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIAIS DO MÊS -->
+  <section class="produtos-section" id="especiais">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Confira nosso cardápio especial deste mês</p>
+        <h2>Especiais de Junho!</h2>
+      </div>
+      <div class="produtos-grid" id="especiaisGrid">
+        <!-- JS renderiza -->
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIS PEDIDOS -->
+  <section class="produtos-section bg-creme" id="mais-pedidos">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Conheça as delícias da Aline</p>
+        <h2>Os mais pedidos!</h2>
+      </div>
+      <div class="produtos-grid" id="maisPedidosGrid">
+        <!-- JS renderiza -->
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADICIONAIS -->
+  <section class="produtos-section" id="tradicionais">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Clássico. Não tem erro!</p>
+        <h2>Tradicionais da Aline!</h2>
+      </div>
+      <div class="produtos-grid" id="tradicionaisGrid">
+        <!-- JS renderiza -->
+      </div>
+      <div class="section-cta">
+        <a href="#" class="btn btn-outline">Ver Todos os Produtos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="categorias-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Descubra</p>
+        <h2>Nossos Produtos</h2>
+      </div>
+      <div class="categorias-grid" id="categoriasGrid">
+        <!-- JS renderiza -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Depoimentos</p>
+        <h2>Deixe os clientes falarem por nós</h2>
+        <p class="section-desc">Avaliações reais de quem já provou e se apaixonou.</p>
+      </div>
+      <div class="depoimentos-slider" id="depoimentosSlider">
+        <!-- JS renderiza -->
+      </div>
+      <div class="depoimentos-dots" id="depoimentosDots"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h3>Receba <em>15% off</em> na sua primeira compra!</h3>
+          <p>Cadastre seu e-mail e fique por dentro de todas as novidades e promoções.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Seu melhor e-mail" required />
+          <button type="submit" class="btn btn-primary">Quero meu desconto</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-mark light">
+            <span class="logo-ac">AC</span>
+            <span class="logo-text">Aline Alecrim<br><em>Condensado</em></span>
+          </div>
+          <p>Feito com amor, tradição e ingredientes selecionados para tornar cada momento especial.</p>
+          <div class="social-links">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Produtos</h5>
+          <ul>
+            <li><a href="#">Bolos</a></li>
+            <li><a href="#">Bolos de Pote</a></li>
+            <li><a href="#">Cupcakes</a></li>
+            <li><a href="#">Tortas</a></li>
+            <li><a href="#">Bem Casados</a></li>
+            <li><a href="#">Docinhos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="#">Nossa História</a></li>
+            <li><a href="#">Nosso Café</a></li>
+            <li><a href="#">Para Sua Empresa</a></li>
+            <li><a href="#">Pontos de Venda</a></li>
+            <li><a href="#">Tabelas Nutricionais</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Atendimento</h5>
+          <ul>
+            <li><a href="#">Onde Entregamos</a></li>
+            <li><a href="#">Política de Entrega</a></li>
+            <li><a href="#">Trocas e Devoluções</a></li>
+            <li><a href="https://wa.me/5561999999999"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+          </ul>
+          <div class="footer-payment">
+            <p>Pagamentos aceitos:</p>
+            <div class="payment-icons">
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+              <i class="fab fa-pix"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Aline Alecrim Condensado. Todos os direitos reservados.</p>
+        <p><a href="#">Privacidade</a> · <a href="#">Termos de uso</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/5561999999999" class="whatsapp-float" target="_blank" title="Fale conosco">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- VOLTA AO TOPO -->
+  <button class="back-to-top" id="backToTop" title="Voltar ao topo">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+    /* =============================================
+   ALINE ALECRIM CONDENSADO — SCRIPT.JS
+============================================= */
+
+/* ---- DADOS ---- */
+
+const especiais = [
+  {
+    id: 1,
+    nome: "Bolo de Morango com Chantilly",
+    preco: "R$ 89,90",
+    badge: "Especial Junho",
+    img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80",
+    desc: "Massa macia de baunilha, recheio de morango fresco e cobertura de chantilly artesanal.",
+  },
+  {
+    id: 2,
+    nome: "Cupcake Red Velvet",
+    preco: "R$ 12,90",
+    badge: "Novidade",
+    img: "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=600&q=80",
+    desc: "Massa aveludada vermelha com cream cheese suave e decoração especial.",
+  },
+  {
+    id: 3,
+    nome: "Bolo de Pote Caramelado",
+    preco: "R$ 19,90",
+    badge: "Mais Pedido",
+    img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80",
+    desc: "Camadas de bolo, doce de leite artesanal e caramelo crocante.",
+  },
+  {
+    id: 4,
+    nome: "Torta de Limão Siciliano",
+    preco: "R$ 74,90",
+    badge: "Especial",
+    img: "https://images.unsplash.com/photo-1519915028121-7d3463d5b1d1?w=600&q=80",
+    desc: "Base de biscoito, creme de limão siciliano fresco e merengue dourado.",
+  },
+];
+
+const maisPedidos = [
+  {
+    id: 5,
+    nome: "Bolo de Chocolate Belga",
+    preco: "R$ 94,90",
+    badge: "Favorito",
+    img: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80",
+    desc: "Massa úmida de cacau, ganache de chocolate belga e raspas de chocolate.",
+  },
+  {
+    id: 6,
+    nome: "Bem Casado Tradicional",
+    preco: "R$ 4,50",
+    badge: "Clássico",
+    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+    desc: "Massa amanteigada com recheio de doce de leite ou goiabada.",
+  },
+  {
+    id: 7,
+    nome: "Brigadeiro Gourmet",
+    preco: "R$ 5,90",
+    badge: "Gourmet",
+    img: "https://images.unsplash.com/photo-1582716401301-b2407dc7563d?w=600&q=80",
+    desc: "Brigadeiro artesanal com chocolate belga e granulado especial.",
+  },
+  {
+    id: 8,
+    nome: "Cupcake de Cenoura",
+    preco: "R$ 11,90",
+    badge: null,
+    img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&q=80",
+    desc: "Massa fofa de cenoura com cobertura de brigadeiro de chocolate.",
+  },
+];
+
+const tradicionais = [
+  {
+    id: 9,
+    nome: "Bolo de Cenoura com Chocolate",
+    preco: "R$ 64,90",
+    badge: "Tradicional",
+    img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80",
+    desc: "Receita clássica da Aline, sucesso de gerações.",
+  },
+  {
+    id: 10,
+    nome: "Torta de Frango Cremosa",
+    preco: "R$ 69,90",
+    badge: null,
+    img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80",
+    desc: "Massa artesanal crocante com recheio cremoso de frango temperado.",
+  },
+  {
+    id: 11,
+    nome: "Bolo de Fubá com Goiabada",
+    preco: "R$ 54,90",
+    badge: "Clássico",
+    img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600&q=80",
+    desc: "Receita mineira com fubá fino e goiabada cascão.",
+  },
+  {
+    id: 12,
+    nome: "Docinhos Sortidos (cx 20)",
+    preco: "R$ 79,90",
+    badge: "Festa",
+    img: "https://images.unsplash.com/photo-1484887912598-33e5ef0e9d6c?w=600&q=80",
+    desc: "Mix de brigadeiros, beijinhos e cajuzinhos gourmet.",
+  },
+];
+
+const categorias = [
+  {
+    nome: "Bolos",
+    qtd: "12 opções",
+    img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Bolos de Pote",
+    qtd: "8 opções",
+    img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Cupcakes",
+    qtd: "10 opções",
+    img: "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Tortas",
+    qtd: "6 opções",
+    img: "https://images.unsplash.com/photo-1519915028121-7d3463d5b1d1?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Bem Casados",
+    qtd: "4 opções",
+    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Docinhos",
+    qtd: "15 opções",
+    img: "https://images.unsplash.com/photo-1484887912598-33e5ef0e9d6c?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Café da Manhã",
+    qtd: "7 opções",
+    img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80",
+    href: "#",
+  },
+  {
+    nome: "Para Empresas",
+    qtd: "Kits especiais",
+    img: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80",
+    href: "#",
+  },
+];
+
+const depoimentos = [
+  {
+    texto:
+      "Os bolos da Aline são simplesmente incríveis! Cada mordida é uma experiência única. Já pedi mais de 10 vezes e nunca decepcionou. A entrega sempre no prazo e embalagem impecável.",
+    nome: "Mariana S.",
+    fonte: "Google ⭐⭐⭐⭐⭐",
+    inicial: "M",
+  },
+  {
+    texto:
+      "Encomendei o bolo de chocolate belga para o aniversário do meu filho e foi um sucesso absoluto! Todo mundo perguntou onde tinha comprado. Com certeza voltarei a pedir.",
+    nome: "Roberto A.",
+    fonte: "Instagram ⭐⭐⭐⭐⭐",
+    inicial: "R",
+  },
+  {
+    texto:
+      "Os cupcakes red velvet são de outro mundo! Levei para o trabalho e em 10 minutos acabaram tudo. A Aline caprichou demais na apresentação e no sabor. Recomendo muito!",
+    nome: "Fernanda L.",
+    fonte: "WhatsApp ⭐⭐⭐⭐⭐",
+    inicial: "F",
+  },
+];
+
+/* ---- RENDERIZAÇÃO DE CARDS ---- */
+
+function criarCardProduto(produto) {
+  return `
+    <div class="produto-card" data-id="${produto.id}">
+      <div class="produto-img">
+        <img src="${produto.img}" alt="${produto.nome}" loading="lazy" />
+        ${produto.badge ? `<span class="produto-badge">${produto.badge}</span>` : ""}
+        <button class="produto-quick-add" data-id="${produto.id}" data-nome="${produto.nome}" data-preco="${produto.preco}">
+          <i class="fas fa-shopping-bag"></i> Adicionar
+        </button>
+      </div>
+      <div class="produto-info">
+        <h3>${produto.nome}</h3>
+        <p class="produto-preco"><strong>${produto.preco}</strong></p>
+      </div>
+    </div>
+  `;
+}
+
+function renderizarGrade(containerId, produtos) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = produtos.map(criarCardProduto).join("");
+}
+
+function criarCardCategoria(cat) {
+  return `
+    <a class="categoria-card" href="${cat.href}">
+      <div class="categoria-img">
+        <img src="${cat.img}" alt="${cat.nome}" loading="lazy" />
+      </div>
+      <div class="categoria-info">
+        <h4>${cat.nome}</h4>
+        <span>${cat.qtd}</span>
+      </div>
+    </a>
+  `;
+}
+
+function criarCardDepoimento(dep) {
+  return `
+    <div class="depoimento-card">
+      <div class="depoimento-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="depoimento-texto">${dep.texto}</p>
+      <div class="depoimento-autor">
+        <div class="depoimento-avatar">${dep.inicial}</div>
+        <div>
+          <p class="depoimento-nome">${dep.nome}</p>
+          <p class="depoimento-fonte">${dep.fonte}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- MODAL DE PRODUTO ---- */
+
+let modalOverlay = null;
+
+function criarModal() {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  overlay.id = "modalOverlay";
+  overlay.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">
+        <i class="fas fa-times"></i>
+      </button>
+      <h3 id="modalNome"></h3>
+      <p class="preco" id="modalPreco"></p>
+      <p id="modalDesc"></p>
+      <div class="modal-actions">
+        <a href="https://wa.me/5561999999999" class="btn btn-primary" target="_blank">
+          <i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp
+        </a>
+        <button class="btn btn-outline" id="modalAdd">
+          <i class="fas fa-shopping-bag"></i> Adicionar ao Carrinho
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) fecharModal();
+  });
+  overlay.querySelector("#modalClose").addEventListener("click", fecharModal);
+  overlay.querySelector("#modalAdd").addEventListener("click", () => {
+    const nome = overlay.querySelector("#modalNome").textContent;
+    fecharModal();
+    adicionarAoCarrinho(nome);
+  });
+
+  return overlay;
+}
+
+function abrirModal(produto) {
+  if (!modalOverlay) modalOverlay = criarModal();
+  modalOverlay.querySelector("#modalNome").textContent = produto.nome;
+  modalOverlay.querySelector("#modalPreco").textContent = produto.preco;
+  modalOverlay.querySelector("#modalDesc").textContent = produto.desc;
+  modalOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function fecharModal() {
+  if (!modalOverlay) return;
+  modalOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharModal();
+});
+
+/* ---- CARRINHO ---- */
+
+let cartCount = 0;
+
+function atualizarContadorCarrinho() {
+  const badge = document.querySelector(".cart-count");
+  if (badge) badge.textContent = cartCount;
+}
+
+function adicionarAoCarrinho(nome) {
+  cartCount++;
+  atualizarContadorCarrinho();
+  mostrarToast(`"${nome}" adicionado ao carrinho!`);
+}
+
+/* ---- TOAST ---- */
+
+let toastEl = null;
+let toastTimer = null;
+
+function criarToast() {
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<i class="fas fa-check-circle"></i><span id="toastMsg"></span>`;
+  document.body.appendChild(t);
+  return t;
+}
+
+function mostrarToast(msg) {
+  if (!toastEl) toastEl = criarToast();
+  toastEl.querySelector("#toastMsg").textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+}
+
+/* ---- HERO SLIDER ---- */
+
+let currentSlide = 0;
+let sliderInterval = null;
+const SLIDE_DURATION = 5000;
+
+function initSlider() {
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".dot");
+  if (!slides.length) return;
+
+  function goTo(index) {
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide]?.classList.remove("active");
+    currentSlide = (index + slides.length) % slides.length;
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide]?.classList.add("active");
+
+    // Reinicia animações do slide ativo
+    const content = slides[currentSlide].querySelector(".slide-content");
+    if (content) {
+      content.querySelectorAll("[style*='animation']").forEach((el) => {
+        el.style.animation = "none";
+        el.offsetHeight; // reflow
+        el.style.animation = "";
+      });
+    }
+  }
+
+  function nextSlide() {
+    goTo(currentSlide + 1);
+  }
+
+  function startAuto() {
+    sliderInterval = setInterval(nextSlide, SLIDE_DURATION);
+  }
+
+  function stopAuto() {
+    clearInterval(sliderInterval);
+  }
+
+  document.getElementById("prevSlide")?.addEventListener("click", () => {
+    stopAuto(); goTo(currentSlide - 1); startAuto();
+  });
+  document.getElementById("nextSlide")?.addEventListener("click", () => {
+    stopAuto(); goTo(currentSlide + 1); startAuto();
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => { stopAuto(); goTo(i); startAuto(); });
+  });
+
+  const slider = document.getElementById("heroSlider");
+  if (slider) {
+    slider.addEventListener("mouseenter", stopAuto);
+    slider.addEventListener("mouseleave", startAuto);
+
+    // Touch/swipe
+    let touchStartX = 0;
+    slider.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) { stopAuto(); goTo(currentSlide + (dx < 0 ? 1 : -1)); startAuto(); }
+    });
+  }
+
+  startAuto();
+}
+
+/* ---- HEADER SCROLL ---- */
+
+function initHeader() {
+  const header = document.getElementById("header");
+  if (!header) return;
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  }, { passive: true });
+}
+
+/* ---- BACK TO TOP ---- */
+
+function initBackToTop() {
+  const btn = document.getElementById("backToTop");
+  if (!btn) return;
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("visible", window.scrollY > 400);
+  }, { passive: true });
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+/* ---- HAMBURGER / MOBILE NAV ---- */
+
+function initMobileNav() {
+  const hamburger = document.getElementById("hamburger");
+  if (!hamburger) return;
+
+  // Cria nav mobile dinamicamente
+  const mobileNav = document.createElement("nav");
+  mobileNav.className = "mobile-nav";
+  mobileNav.id = "mobileNav";
+  mobileNav.innerHTML = `
+    <a href="#">Nossos Produtos</a>
+    <a href="#">Bolos</a>
+    <a href="#">Bolos de Pote</a>
+    <a href="#">Cupcakes</a>
+    <a href="#">Tortas</a>
+    <a href="#">Bem Casados</a>
+    <a href="#">Docinhos</a>
+    <a href="#">Nossa História</a>
+    <a href="#">Nosso Café</a>
+    <a href="#">Onde Entregamos</a>
+    <a href="#">Pontos de Venda</a>
+    <a href="#">Para Sua Empresa</a>
+    <a href="#">Cardápio</a>
+    <div class="mobile-cta">
+      <a href="https://wa.me/5561999999999" class="btn btn-primary" target="_blank">
+        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+      </a>
+    </div>
+  `;
+  document.body.appendChild(mobileNav);
+
+  function toggleNav() {
+    const isOpen = mobileNav.classList.toggle("open");
+    hamburger.classList.toggle("open", isOpen);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  }
+
+  hamburger.addEventListener("click", toggleNav);
+
+  mobileNav.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      mobileNav.classList.remove("open");
+      hamburger.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+  });
+}
+
+/* ---- NEWSLETTER ---- */
+
+function initNewsletter() {
+  const form = document.getElementById("newsletterForm");
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = form.querySelector("input[type='email']");
+    if (input && input.value) {
+      mostrarToast("Cadastro realizado! Seu cupom de 15% chegará em breve.");
+      input.value = "";
+    }
+  });
+}
+
+/* ---- EVENTOS DE PRODUTO (delegação) ---- */
+
+function initProdutoEvents() {
+  // Quick Add
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".produto-quick-add");
+    if (btn) {
+      e.stopPropagation();
+      adicionarAoCarrinho(btn.dataset.nome);
+      return;
+    }
+
+    // Clique no card abre modal
+    const card = e.target.closest(".produto-card");
+    if (card) {
+      const id = parseInt(card.dataset.id);
+      const todos = [...especiais, ...maisPedidos, ...tradicionais];
+      const produto = todos.find((p) => p.id === id);
+      if (produto) abrirModal(produto);
+    }
+  });
+}
+
+/* ---- ANIMAÇÃO SCROLL (IntersectionObserver) ---- */
+
+function initScrollReveal() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  `;
+  document.head.appendChild(style);
+
+  const targets = document.querySelectorAll(
+    ".produto-card, .categoria-card, .depoimento-card, .diferencial-item, .section-header"
+  );
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  targets.forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    obs.observe(el);
+  });
+}
+
+/* ---- INIT ---- */
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Renderiza conteúdo
+  renderizarGrade("especiaisGrid", especiais);
+  renderizarGrade("maisPedidosGrid", maisPedidos);
+  renderizarGrade("tradicionaisGrid", tradicionais);
+
+  const catGrid = document.getElementById("categoriasGrid");
+  if (catGrid) catGrid.innerHTML = categorias.map(criarCardCategoria).join("");
+
+  const depSlider = document.getElementById("depoimentosSlider");
+  if (depSlider) depSlider.innerHTML = depoimentos.map(criarCardDepoimento).join("");
+
+  // Inicializa funcionalidades
+  initSlider();
+  initHeader();
+  initBackToTop();
+  initMobileNav();
+  initNewsletter();
+  initProdutoEvents();
+  initScrollReveal();
+}); 
+  </script>
+</body>
+</html>
